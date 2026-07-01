@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Royal Union - Ali & Arbina</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cinzel:wght@400;600;700&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-light: #faf8f2;
+            --surface-ivory: #ffffff;
+            --text-dark: #2a2315;
+            --text-muted: #5c523f;
+            --gold-light: #f6e6c4;
+            --gold-main: #cca34b;
+            --gold-dark: #916f27;
+            --champagne: #fdfaf2;
+            --glass: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(204, 163, 75, 0.35);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3, h4, .royal-font {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+            color: var(--text-dark);
+        }
+
+        .decorative-font {
+            font-family: 'Cinzel Decorative', serif;
+        }
+
+        /* --- Full-Bleed Royal Light Architectural Background --- */
+        .royal-arch-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(to bottom, rgba(250, 248, 242, 0.85), rgba(255, 255, 255, 0.9)), 
+                        url('https://images.unsplash.com/photo-1590075865003-e48277afd55d?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+            z-index: -2;
+            transform: scale(1.02);
+            animation: subtlePan 30s ease-in-out infinite alternate;
+        }
+
+        @keyframes subtlePan {
+            0% { transform: scale(1.02) translateY(0); }
+            100% { transform: scale(1.07) translateY(-10px); }
+        }
+
+        /* --- Golden Magic Particle Canvas --- */
+        #particle-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .ambient-glow {
+            position: fixed;
+            width: 70vmax;
+            height: 70vmax;
+            background: radial-gradient(circle, rgba(204, 163, 75, 0.12) 0%, rgba(250,248,242,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            animation: pulseGlow 8s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseGlow {
+            0% { opacity: 0.5; transform: translate(-50%, -50%) scale(0.95); }
+            100% { opacity: 1; transform: translate(-50%, -50%) scale(1.05); }
+        }
+
+        /* --- Royal Entrance Overlay --- */
+        #entrance-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at center, #ffffff 0%, var(--bg-light) 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            transition: opacity 1s cubic-bezier(0.77, 0, 0.175, 1), visibility 1s;
+        }
+
+        .royal-card {
+            width: 100%;
+            max-width: 500px;
+            background: var(--surface-ivory);
+            border: 1px solid var(--gold-main);
+            padding: 40px 25px;
+            text-align: center;
+            border-radius: 4px;
+            box-shadow: 0 20px 50px rgba(42, 35, 21, 0.1);
+            position: relative;
+            overflow: hidden;
+            animation: cardEntrance 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes cardEntrance {
+            0% { opacity: 0; transform: scale(0.95) translateY(20px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .royal-card::before {
+            content: '';
+            position: absolute;
+            top: 10px; left: 10px; right: 10px; bottom: 10px;
+            border: 1px solid var(--gold-light);
+            pointer-events: none;
+        }
+
+        .btn-gold {
+            background: linear-gradient(135deg, var(--gold-main) 0%, var(--gold-dark) 100%);
+            color: #ffffff;
+            border: none;
+            padding: 16px 35px;
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 2px;
+            cursor: pointer;
+            margin-top: 25px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(145, 111, 39, 0.2);
+            text-transform: uppercase;
+            border-radius: 2px;
+            width: auto;
+            max-width: 100%;
+        }
+
+        .btn-gold::after {
+            content: '';
+            position: absolute;
+            top: 0; left: -50%; width: 20%; height: 100%;
+            background: linear-gradient(to right, rgba(255,255,255,0) 0%, rgba(255,255,255,0.3) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -50%; }
+            30% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(145, 111, 39, 0.35);
+            letter-spacing: 3px;
+        }
+
+        /* --- Audio Control --- */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 999;
+            background: var(--glass);
+            border: 1px solid var(--gold-main);
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            color: var(--gold-dark);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        /* --- Global Structural Wrappers --- */
+        #main-content {
+            display: none;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-padding {
+            padding: 80px 24px;
+            text-align: center;
+            width: 100%;
+        }
+
+        .premium-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            padding: 50px 30px;
+            border-radius: 4px;
+            box-shadow: 0 15px 35px rgba(42, 35, 21, 0.06);
+        }
+
+        .section-title-container {
+            margin-bottom: 40px;
+        }
+
+        .section-title-container h2 {
+            color: var(--text-dark);
+            font-size: 1.8rem;
+            font-weight: 600;
+        }
+
+        .bismillah {
+            font-size: 2.5rem;
+            color: var(--gold-dark);
+            margin-bottom: 10px;
+        }
+
+        .gold-line {
+            width: 140px;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
+            margin: 20px auto;
+            position: relative;
+        }
+
+        .gold-line::before {
+            content: '❖';
+            position: absolute;
+            top: -7px; left: 50%;
+            transform: translateX(-50%);
+            color: var(--gold-main);
+            font-size: 0.65rem;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .couple-names {
+            font-size: clamp(2.2rem, 5vw, 4rem);
+            color: var(--text-dark);
+            margin: 20px 0;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .ampersand {
+            font-size: clamp(1.8rem, 4vw, 2.6rem);
+            color: var(--gold-main);
+            display: block;
+            margin: 5px 0;
+            animation: pulseSize 6s ease-in-out infinite alternate;
+        }
+
+        @keyframes pulseSize {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.06); }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.95rem, 2vw, 1.1rem);
+            max-width: 550px;
+            color: var(--text-muted);
+            line-height: 1.7;
+            margin-top: 15px;
+            padding: 0 10px;
+        }
+
+        /* --- Countdown Grid System --- */
+        .countdown-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1.1fr);
+            gap: 12px;
+            width: 100%;
+            max-width: 500px;
+            margin-top: 45px;
+            padding: 0 10px;
+        }
+
+        .countdown-card {
+            background: rgba(255, 255, 255, 0.8);
+            border: 1px solid var(--gold-light);
+            padding: 15px 5px;
+            border-radius: 4px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+        }
+
+        .countdown-num {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-family: 'Cinzel', serif;
+            color: var(--gold-dark);
+            display: block;
+            font-weight: 600;
+        }
+
+        .countdown-label {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        /* --- Events Timeline Configuration --- */
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            max-width: 750px;
+            margin: 0 auto;
+        }
+
+        .timeline-card {
+            background: var(--glass);
+            border: 1px solid var(--glass-border);
+            padding: 40px 25px;
+            border-radius: 4px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.04);
+            transition: transform 0.4s ease, border-color 0.4s ease;
+        }
+
+        .timeline-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--gold-main);
+        }
+
+        .event-icon {
+            font-size: 2rem;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+        }
+
+        .nikah-highlight {
+            border: 1.5px solid var(--gold-main);
+            background: #ffffff;
+            box-shadow: 0 15px 40px rgba(204, 163, 75, 0.12);
+        }
+
+        .mosque-silhouette {
+            font-size: 3rem;
+            color: var(--gold-dark);
+            margin-bottom: 15px;
+            animation: floatAnimation 4s ease-in-out infinite;
+        }
+
+        @keyframes floatAnimation {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+
+        /* --- Maps & Venue Systems --- */
+        .venue-card {
+            max-width: 750px;
+            margin: 0 auto;
+            background: var(--glass);
+            border: 1px solid var(--gold-light);
+            padding: 50px 25px;
+            border-radius: 4px;
+        }
+
+        .map-wrapper {
+            margin-top: 30px;
+            border: 1px solid var(--gold-light);
+            height: 300px;
+            width: 100%;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .map-wrapper iframe {
+            width: 100%;
+            height: 100%;
+            border: 0;
+        }
+
+        /* --- Scratch Module --- */
+        .scratch-container {
+            max-width: 100%;
+            width: 380px;
+            margin: 30px auto;
+            position: relative;
+            height: 180px;
+            user-select: none;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .scratch-reveal-text {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #ffffff;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-size: 1rem;
+            color: var(--text-dark);
+            line-height: 1.6;
+            border: 1px dashed var(--gold-main);
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            z-index: 2;
+            cursor: pointer;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* --- Story Framework --- */
+        .story-timeline {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: left;
+        }
+
+        .story-node {
+            margin-bottom: 40px;
+            position: relative;
+            padding-left: 30px;
+            border-left: 2px solid var(--gold-light);
+        }
+        
+        .story-node:hover {
+            border-left-color: var(--gold-main);
+        }
+
+        .story-node::before {
+            content: '❖';
+            position: absolute;
+            left: -7px;
+            top: -2px;
+            color: var(--gold-main);
+            background: var(--bg-light);
+            padding: 0 2px;
+            font-size: 0.8rem;
+        }
+
+        .blessing-box {
+            font-style: italic;
+            font-size: clamp(1.1rem, 2.5vw, 1.35rem);
+            line-height: 1.8;
+            color: var(--text-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 60px 20px;
+            border-top: 1px solid var(--gold-light);
+            background-color: #ffffff;
+        }
+
+        .footer-brand {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 20px;
+        }
+
+        .footer-brand span {
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+
+        /* --- Comprehensive Layout & Grid Breakpoints --- */
+        @media (max-width: 600px) {
+            .section-padding { padding: 60px 16px; }
+            .premium-container, .venue-card, .timeline-card { padding: 35px 16px; }
+            .countdown-container { gap: 8px; }
+            .countdown-card { padding: 10px 2px; }
+            .story-node { padding-left: 20px; }
+        }
+
+        @media (min-width: 1200px) {
+            .timeline {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 1140px;
+                gap: 25px;
+            }
+            .nikah-highlight {
+                grid-column: span 1;
+                transform: scale(1.03);
+            }
+            .nikah-highlight:hover {
+                transform: scale(1.05);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Light Aesthetic Canvas Foundations -->
+    <div class="royal-arch-bg"></div>
+    <canvas id="particle-canvas"></canvas>
+    <div class="ambient-glow"></div>
+
+    <!-- Gateway Modal Screen -->
+    <div id="entrance-overlay">
+        <div class="royal-card">
+            <p class="royal-font" style="color: var(--gold-dark); font-size: 0.8rem; letter-spacing: 3px; margin-bottom: 15px;">ROYAL INVITATION</p>
+            <h2 class="decorative-font" style="font-size: clamp(1.8rem, 4vw, 2.2rem); margin-bottom: 5px;">Ali & Arbina</h2>
+            <div class="gold-line" style="width: 50px;"></div>
+            <p style="font-size: 0.85rem; color: var(--text-muted); font-style: italic; margin-top: 15px; line-height: 1.5;">"In the Name of Allah, the Most Merciful, the Most Compassionate"</p>
+            <button class="btn-gold" onclick="beginCelebration()">Enter Invitation</button>
+        </div>
+    </div>
+
+    <!-- Music Control Utility -->
+    <div class="music-control" onclick="toggleMusic()">
+        <i id="music-icon" class="fas fa-volume-mute"></i>
+    </div>
+    <audio id="bg-music" loop src="Wedding Nasheed.mp3"></audio>
+
+    <!-- Main Fluid Application Screen -->
+    <div id="main-content">
+        
+        <!-- Welcome Hero Core -->
+        <section class="hero">
+            <div class="bismillah" data-aos="zoom-in" data-aos-duration="1200">﷽</div>
+            <div class="gold-line" data-aos="fade-width" data-aos-delay="200"></div>
+            
+            <p class="royal-font" style="color: var(--gold-dark); font-size: 0.9rem; letter-spacing: 3px; font-weight: 600;" data-aos="fade-up" data-aos-delay="400">THE ROYAL WEDDING CELEBRATION</p>
+            
+            <h1 class="couple-names" data-aos="zoom-in-up" data-aos-duration="1500">
+                Ali Qureshi <span class="ampersand">&</span> Dr. Arbina Bilal
+            </h1>
+            
+            <p class="hero-subtitle" data-aos="fade-up" data-aos-delay="700">
+                Together with their families invite you to celebrate their sacred union.
+            </p>
+
+            <div class="countdown-container" data-aos="fade-up" data-aos-delay="900">
+                <div class="countdown-card">
+                    <span class="countdown-num" id="days">00</span>
+                    <span class="countdown-label">Days</span>
+                </div>
+                <div class="countdown-card">
+                    <span class="countdown-num" id="hours">00</span>
+                    <span class="countdown-label">Hrs</span>
+                </div>
+                <div class="countdown-card">
+                    <span class="countdown-num" id="mins">00</span>
+                    <span class="countdown-label">Min</span>
+                </div>
+                <div class="countdown-card">
+                    <span class="countdown-num" id="secs">00</span>
+                    <span class="countdown-label">Sec</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Divine Ayah Block -->
+        <section class="section-padding">
+            <div class="premium-container" data-aos="fade-up">
+                <i class="fas fa-quote-right" style="color: var(--gold-main); font-size: 1.8rem; display:block; margin-bottom:20px;"></i>
+                <div class="blessing-box">
+                    "And among His signs is that He created for you mates from among yourselves that you may dwell in tranquility with them, and He has put love and mercy between your hearts."
+                </div>
+                <div class="gold-line" style="width: 50px; margin-top:20px;"></div>
+                <span style="font-size:0.85rem; font-family:'Cinzel'; color: var(--gold-dark); font-weight:600; letter-spacing: 1px;">Surah Ar-Rum [30:21]</span>
+            </div>
+        </section>
+
+        <!-- Events Grid Timeline -->
+        <section class="section-padding">
+            <div class="section-title-container" data-aos="fade-up">
+                <h2 class="royal-font">The Celebrations</h2>
+                <div class="gold-line"></div>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-card" data-aos="fade-up">
+                    <i class="fa-solid fa-seedling event-icon"></i>
+                    <h3 class="royal-font" style="font-size: 1.3rem;">🌼 Haldi Ceremony</h3>
+                    <p style="color: var(--gold-dark); margin: 10px 0; font-weight:600; font-size:0.95rem;">12 August 2026</p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height:1.6;">Theme: Floral gold decorations with soft yellow tones.</p>
+                </div>
+
+                <div class="timeline-card" data-aos="fade-up" data-aos-delay="150">
+                    <i class="fa-solid fa-leaf event-icon"></i>
+                    <h3 class="royal-font" style="font-size: 1.3rem;">🌿 Mehndi Ceremony</h3>
+                    <p style="color: var(--gold-dark); margin: 10px 0; font-weight:600; font-size:0.95rem;">13 August 2026</p>
+                    <p style="font-size: 0.9rem; color: var(--text-muted); line-height:1.6;">Traditional Islamic and Mughal-inspired patterns with green and gold accents.</p>
+                </div>
+
+                <div class="timeline-card nikah-highlight" data-aos="fade-up" data-aos-delay="300">
+                    <div class="mosque-silhouette">
+                        <i class="fa-solid fa-mosque"></i>
+                    </div>
+                    <h3 class="royal-font" style="color: var(--gold-dark); font-size: 1.5rem;">🕌 Nikah & Walimah</h3>
+                    <p style="color: var(--text-dark); margin: 10px 0; font-weight:700; font-size: 1.1rem;">14 August 2026</p>
+                    <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 12px; font-weight: 500;">Time: After Salat al Isha</p>
+                    <p style="font-size: 0.9rem; color: var(--text-dark); line-height:1.6;">
+                        The main highlight section marking the sacred wedding ceremony and celebratory feast.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Destination Map Mapping -->
+        <section class="section-padding">
+            <div class="venue-card" data-aos="fade-up">
+                <p class="royal-font" style="color: var(--gold-dark); font-size:0.8rem; letter-spacing:3px; font-weight: 600;">THE DESTINATION</p>
+                <h2 class="royal-font" style="margin: 10px 0; font-size: clamp(1.6rem, 3vw, 2.2rem);">FALAKNUMA PALACE</h2>
+                <p style="letter-spacing: 2px; color: var(--text-muted); font-size:0.85rem; font-weight: 600;">HYDERABAD, INDIA</p>
+                <div class="gold-line" style="width:60px;"></div>
+                
+                <p style="font-size:0.9rem; color: var(--text-muted); line-height:1.7;">
+                    Experience the grandeur of royal hospitality as we gather at the mirror of the sky.
+                </p>
+
+                <div class="map-wrapper">
+                    <iframe src="https://maps.google.com/maps?q=Falaknuma%20Palace%20Hyderabad&t=&z=15&ie=UTF8&iwloc=&output=embed" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+
+                <a href="https://maps.google.com/maps?q=Falaknuma%20Palace%20Hyderabad" target="_blank" style="text-decoration: none;">
+                    <button class="btn-gold" style="padding: 14px 28px;">Get Directions</button>
+                </a>
+            </div>
+        </section>
+
+        <!-- Scratch Canvas Overlay Wrapper -->
+        <section class="section-padding">
+            <div class="premium-container" data-aos="fade-up">
+                <div class="section-title-container" style="margin-bottom: 20px;">
+                    <h2 class="royal-font" style="font-size: 1.5rem;">A Message For You</h2>
+                    <div class="gold-line"></div>
+                </div>
+
+                <div class="scratch-container">
+                    <div class="scratch-reveal-text">
+                        "We would be honored by your presence as we begin our beautiful journey together. Your blessings and prayers mean the world to us."
+                    </div>
+                    <canvas id="scratch-canvas" width="380" height="180"></canvas>
+                </div>
+                <p style="font-size: 0.8rem; color: var(--text-muted); font-style: italic;">Scratch or swipe the golden surface to reveal</p>
+            </div>
+        </section>
+
+        <!-- Relationship Chronicle Section -->
+        <section class="section-padding">
+            <div class="premium-container" data-aos="fade-up">
+                <div class="section-title-container" style="margin-bottom: 35px;">
+                    <h2 class="royal-font" style="font-size: 1.5rem;">Our Story</h2>
+                    <div class="gold-line"></div>
+                </div>
+
+                <div class="story-timeline">
+                    <div class="story-node">
+                        <h4 class="royal-font" style="font-size: 1.05rem;">Written in the Stars</h4>
+                        <p style="font-size:0.9rem; color: var(--text-muted); margin-top:6px; line-height:1.6;">Two paths structured by destiny and aligned beautifully with family blessings.</p>
+                    </div>
+                    <div class="story-node">
+                        <h4 class="royal-font" style="font-size: 1.05rem;">The Khitbah (Proposal)</h4>
+                        <p style="font-size:0.9rem; color: var(--text-muted); margin-top:6px; line-height:1.6;">With hearts full of prayers, a commitment of a lifetime was promised.</p>
+                    </div>
+                    <div class="story-node" style="margin-bottom: 0;">
+                        <h4 class="royal-font" style="font-size: 1.05rem;">The Eternal Chapter</h4>
+                        <p style="font-size:0.9rem; color: var(--text-muted); margin-top:6px; line-height:1.6;">Now beginning our ultimate journey on August 12th, 2026, Insha'Allah.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Brand/App Footer Architecture -->
+        <footer>
+            <p class="royal-font" style="letter-spacing: 2px; margin-bottom:5px; font-weight: 700; font-size: 1.15rem;">Ali & Arbina</p>
+            <p style="color: var(--text-muted); font-size: 0.85rem;">Shukran for being a part of our celebrations.</p>
+            <div class="footer-brand">
+                Designed by <span>Invitly Elite</span>
+            </div>
+        </footer>
+
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            duration: 900
+        });
+
+        // --- Optimized Golden Particle Grid Matrix ---
+        const particleCanvas = document.getElementById('particle-canvas');
+        const pCtx = particleCanvas.getContext('2d');
+        let particlesArray = [];
+
+        function resizeParticleCanvas() {
+            particleCanvas.width = window.innerWidth;
+            particleCanvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', () => {
+            resizeParticleCanvas();
+            initParticles();
+        });
+        resizeParticleCanvas();
+
+        class GlitterParticle {
+            constructor() {
+                this.reset();
+                this.y = Math.random() * particleCanvas.height;
+            }
+            reset() {
+                this.x = Math.random() * particleCanvas.width;
+                this.y = 0;
+                this.size = Math.random() * 2 + 0.5;
+                this.speedX = Math.random() * 0.3 - 0.15;
+                this.speedY = Math.random() * 0.4 + 0.15;
+                this.opacity = Math.random() * 0.5 + 0.2;
+                this.pulse = Math.random() * 0.01 + 0.005;
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+                if (this.y > particleCanvas.height || this.x < 0 || this.x > particleCanvas.width) {
+                    this.reset();
+                }
+                this.opacity += this.pulse;
+                if (this.opacity > 0.7 || this.opacity < 0.2) this.pulse = -this.pulse;
+            }
+            draw() {
+                pCtx.beginPath();
+                pCtx.fillStyle = `rgba(186, 143, 49, ${this.opacity})`;
+                pCtx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                pCtx.fill();
+            }
+        }
+
+        function initParticles() {
+            particlesArray = [];
+            const count = Math.min(60, Math.floor(window.innerWidth / 20));
+            for (let i = 0; i < count; i++) particlesArray.push(new GlitterParticle());
+        }
+        initParticles();
+
+        function animateParticles() {
+            pCtx.clearRect(0, 0, particleCanvas.width, particleCanvas.height);
+            for (let i = 0; i < particlesArray.length; i++) {
+                particlesArray[i].update();
+                particlesArray[i].draw();
+            }
+            requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // 🚪 App Access Systems
+        function beginCelebration() {
+            document.getElementById('entrance-overlay').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('entrance-overlay').style.visibility = 'hidden';
+                const main = document.getElementById('main-content');
+                main.style.display = 'block';
+                setTimeout(() => { 
+                    main.style.opacity = '1'; 
+                    window.dispatchEvent(new Event('resize'));
+                }, 50);
+            }, 1000);
+
+            const music = document.getElementById('bg-music');
+            music.play().then(() => {
+                document.getElementById('music-icon').className = 'fas fa-volume-up';
+            }).catch(() => console.log("Audio autoplay waiting for touch gesture interaction."));
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('bg-music');
+            const icon = document.getElementById('music-icon');
+            if (music.paused) {
+                music.play();
+                icon.className = 'fas fa-volume-up';
+            } else {
+                music.pause();
+                icon.className = 'fas fa-volume-mute';
+            }
+        }
+
+        // ⏳ Timeline/Clock Module Countdown
+        const targetDate = new Date("August 12, 2026 00:00:00").getTime();
+
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const diff = targetDate - now;
+
+            if (diff < 0) {
+                document.querySelector('.countdown-container').innerHTML = "<p class='royal-font' style='grid-column: span 4; color: var(--gold-dark); font-weight:600;'>The Celebration Has Begun</p>";
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById('days').innerText = String(days).padStart(2, '0');
+            document.getElementById('hours').innerText = String(hours).padStart(2, '0');
+            document.getElementById('mins').innerText = String(minutes).padStart(2, '0');
+            document.getElementById('secs').innerText = String(seconds).padStart(2, '0');
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // 💌 Interactive Scratch Engine Responsive Bounds
+        const canvas = document.getElementById('scratch-canvas');
+        const ctx = canvas.getContext('2d');
+        let isDrawing = false;
+
+        function initScratchCard() {
+            ctx.globalCompositeOperation = 'source-over';
+            const grad = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+            grad.addColorStop(0, '#f6e6c4');
+            grad.addColorStop(0.5, '#cca34b');
+            grad.addColorStop(1, '#916f27');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = '#ffffff';
+            ctx.font = "600 12px 'Cinzel'";
+            ctx.textAlign = 'center';
+            ctx.fillText("✨ SWIPE TO REVEAL MESSAGE ✨", canvas.width / 2, canvas.height / 2 + 5);
+        }
+
+        function scratch(e) {
+            if (!isDrawing) return;
+            const rect = canvas.getBoundingClientRect();
+            
+            // Adjust coordinates based on dynamic element scale mapping
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            
+            const x = (clientX - rect.left) * scaleX;
+            const y = (clientY - rect.top) * scaleY;
+
+            ctx.globalCompositeOperation = 'destination-out';
+            ctx.beginPath();
+            ctx.arc(x, y, 22, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        canvas.addEventListener('mousedown', () => isDrawing = true);
+        canvas.addEventListener('mouseup', () => isDrawing = false);
+        canvas.addEventListener('mousemove', scratch);
+        canvas.addEventListener('touchstart', (e) => { isDrawing = true; scratch(e); });
+        canvas.addEventListener('touchend', () => isDrawing = false);
+        canvas.addEventListener('touchmove', scratch);
+
+        window.addEventListener('load', initScratchCard);
+    </script>
+</body>
+</html>
